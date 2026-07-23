@@ -1,0 +1,51 @@
+/**
+ * =============================================================
+ *  dark.css — تجاوزات متغيرات الألوان الخاصة بالوضع الليلي
+ *  يُفعَّل بإضافة الفئة "dark-mode" إلى عنصر <html>
+ * =============================================================
+ */
+
+html.dark-mode {
+  --color-bg: #0A0E17;
+  --color-bg-elevated: #121829;
+  --color-surface-glass: rgba(24, 30, 50, 0.55);
+  --color-surface-glass-strong: rgba(24, 30, 50, 0.85);
+  --color-text-primary: #E8EAF0;
+  --color-text-secondary: #AEB4C8;
+  --color-text-muted: #7C82A0;
+  --color-border: rgba(232, 234, 240, 0.09);
+
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-strong: 0 18px 45px rgba(0, 0, 0, 0.5);
+}
+
+/* تعديل شدة الخلفية الزخرفية في الوضع الليلي لتبدو كسماء صافية */
+html.dark-mode body::before {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(var(--color-accent-rgb), 0.16), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(31, 163, 150, 0.14), transparent 48%),
+    radial-gradient(circle at 50% 100%, rgba(84, 87, 214, 0.10), transparent 55%);
+}
+
+/* تفتيح لون النص داخل الأزرار الأساسية والرقائق (Chips) ليبقى متباينًا */
+html.dark-mode .btn--primary,
+html.dark-mode .chip.is-active {
+  color: #1A1404;
+}
+
+/* توهج خفيف حول البطاقات الزجاجية لإبراز عمق الطبقات في الوضع الليلي */
+html.dark-mode .glass {
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* تظليل مؤشر التحميل العام ليتناسب مع الخلفية الداكنة */
+html.dark-mode .global-loader {
+  background: rgba(10, 14, 23, 0.65);
+}
+
+/* تفتيح ألوان النقاط الشبكية داخل الخريطة (jsVectorMap) ليلًا */
+html.dark-mode .jvm-zoom-btn {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}

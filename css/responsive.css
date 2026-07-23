@@ -1,0 +1,92 @@
+/**
+ * =============================================================
+ *  responsive.css — تجاوب اللوحة مع جميع أحجام الشاشات:
+ *  الهاتف، اللوحي، الحاسوب، وشاشات 4K
+ * =============================================================
+ */
+
+/* ---------- شاشات 4K وأكبر: توسيع أقصى عرض للمحتوى لراحة القراءة ---------- */
+@media (min-width: 1920px) {
+  .main-content {
+    max-width: 1720px;
+    margin: 0 auto;
+    padding: 32px 40px;
+  }
+  .stats-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .world-map { height: 560px; }
+}
+
+/* ---------- الأجهزة اللوحية والحواسيب الصغيرة ---------- */
+@media (max-width: 1180px) {
+  .two-col-grid,
+  .three-col-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root { --sidebar-width: 240px; }
+
+  .topbar__ranges { order: 3; width: 100%; }
+  .topbar { flex-wrap: wrap; }
+  .topbar__search { max-width: none; order: 2; flex-basis: 100%; }
+}
+
+/* ---------- الأجهزة اللوحية (عمودية) والهواتف الكبيرة ---------- */
+@media (max-width: 860px) {
+  .app-shell { grid-template-columns: 1fr; }
+
+  .sidebar {
+    position: fixed;
+    inset-inline-start: -280px;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+    transition: inset-inline-start var(--transition-smooth);
+  }
+  .sidebar.sidebar--open { inset-inline-start: 0; }
+
+  .settings-panel { width: 100%; inset-inline-end: -100%; }
+}
+
+/* ---------- الهواتف ---------- */
+@media (max-width: 640px) {
+  .main-content { padding: 16px; gap: 24px; }
+
+  .stats-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .stat-card { padding: 14px; gap: 10px; }
+  .stat-card__value { font-size: 1.15rem; }
+  .stat-card__icon { width: 38px; height: 38px; font-size: 1.2rem; }
+
+  .topbar { padding: 10px 14px; gap: 10px; }
+  .export-bar { padding: 8px 14px; }
+
+  .world-map { height: 320px; }
+
+  .modal__stats { grid-template-columns: 1fr; }
+
+  .search-form__grid { grid-template-columns: 1fr; }
+
+  .section-title { font-size: 1.05rem; }
+
+  .login-card { padding: 32px 22px; }
+}
+
+/* ---------- احترام تفضيل تقليل الحركة لدى المستخدم ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- وضوح التركيز بلوحة المفاتيح (Accessibility) ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
